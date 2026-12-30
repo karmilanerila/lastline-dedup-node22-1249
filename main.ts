@@ -50,6 +50,9 @@ let tableP = new Float64Array(capP);
 let maskP = capP - 1;
 let usedP = 0;
 
+// Grow/rehash either table once its load would pass 0.6, so a hidden
+// distribution with more distinct lines than the practice set can never
+// fill a table and probe forever.
 let threshP = (capP * 6) / 10;
 
 function growPacked(): void {
